@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aprende · Módulo de Datos</title>
+<meta name="claude:search" content="Página de aprendizaje de programación en estilo app móvil oscura. Muestra un camino de módulos con lecciones, prácticas y pruebas con XP, secciones desplegables bloqueadas, botón de saltar, tarjeta de certificado y cursos recomendados. Se parece a las apps de cursos de código tipo Duolingo o Sololearn.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#18181b">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aprende">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{--bg:#18181b;--card:#22252c;--line:#34363d;--text:#f2f3f5;--muted:#8b8e96;--blue:#0a95f0;--green:#3ab01e;--purple:#6c4aa8;--red:#b3204d;--lock:#c4cbdc;--nav:#1f2229;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18181b;--card:#22252c;--line:#34363d;--text:#f2f3f5;--muted:#8b8e96}}
+:root[data-theme="dark"]{--bg:#18181b;--card:#22252c;--line:#34363d;--text:#f2f3f5;--muted:#8b8e96}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:480px;margin:0 auto;padding:8px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;font-size:14px;color:var(--muted)}
+.top b{color:var(--text)}
+.sec{border-bottom:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:14px;padding:18px 4px;cursor:pointer;width:100%;background:none;border:0;color:var(--text);font:inherit;text-align:left}
+.sec-h .t{flex:1;font-size:19px;font-weight:700}
+.badge{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;flex:none}
+.b-done{background:var(--green)}.b-play{background:var(--blue)}.b-lock{background:var(--lock);color:#2a2f3d}
+.chev{transition:transform .2s;color:var(--text)}
+.sec.open .chev{transform:rotate(180deg)}
+.sec-b{display:none;padding:0 0 14px}
+.sec.open .sec-b{display:block}
+.item{position:relative;background:var(--card);border-radius:10px;padding:14px 14px 12px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+.item .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;margin-top:6px}
+.item .k{font-size:13px;color:var(--muted)}
+.item .n{font-size:17px;font-weight:700;margin:2px 0 6px}
+.xp{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:12px;padding:1px 8px;color:var(--text)}
+.xp b{font-weight:800}
+.item.locked{opacity:.55}
+.item.locked .n,.item.locked .k{color:var(--muted)}
+.item .lk{position:absolute;right:12px;top:12px;color:var(--muted)}
+.item.done .n::after{content:" ✓";color:var(--green)}
+.item .body{flex:1}
+.btn{display:block;width:100%;margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:4px;padding:11px;font-weight:700;letter-spacing:.5px;font-size:14px;cursor:pointer}
+.btn:active{filter:brightness(.9)}
+.item.active{flex-wrap:wrap}
+.item.active .body{flex-basis:calc(100% - 60px)}
+.skip{text-align:center;padding:22px 0 10px}
+.skip p{margin:6px 0 12px;font-weight:700}
+.ghost{background:none;border:1.5px solid var(--blue);color:var(--blue);border-radius:4px;padding:9px 22px;font-weight:700;letter-spacing:.5px;cursor:pointer;font-size:13px}
+.cert{background:var(--card);border-radius:10px;padding:14px;text-align:center;margin:18px 0}
+.cert .img{width:60%;margin:0 auto 8px}
+.cert h3{margin:6px 0 8px;font-size:20px}
+.cert p{margin:0;font-size:11px;color:var(--muted)}
+.more{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin:6px 0 12px}
+.course{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:10px;padding:14px;margin-bottom:12px;cursor:pointer}
+.course .ci{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:22px}
+.course b{display:block;font-size:16px;margin-bottom:3px}
+.course span{font-size:13px;color:var(--muted);line-height:1.3}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav-in{max-width:480px;margin:0 auto;display:flex;justify-content:space-around}
+.nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;border-radius:20px;cursor:pointer}
+.nav button.on{background:#1b2c47;color:var(--text)}
+.av{width:22px;height:22px;border-radius:50%;background:#3a525a;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+.ov{position:fixed;left:0;right:0;top:0;bottom:0;max-width:480px;margin:0 auto;background:var(--bg);display:none;flex-direction:column;z-index:50;padding-top:env(safe-area-inset-top,0px)}.ov.on{display:flex}
+.oh{display:flex;align-items:center;gap:14px;padding:14px 16px}.oh button{background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.pb{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--green);transition:width .3s}
+.ob{flex:1;overflow-y:auto;padding:8px 20px}.ob h2{font-size:22px;margin:8px 0 14px}.ob p{font-size:16px;line-height:1.5}
+pre{background:#0f1116;border-radius:8px;padding:14px;font-size:15px;overflow-x:auto;color:#d6e4ff;margin:12px 0}
+.op{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;font:inherit;font-size:16px;cursor:pointer}.op.sel{border-color:var(--blue)}.op.ok{border-color:var(--green);background:#16301a}.op.bad{border-color:#e0405f;background:#341820}
+#fi{width:100%;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:14px;font:inherit;font-size:17px}
+#fb{margin-top:14px;font-size:15px;line-height:1.4;border-radius:8px}#fb.ok{color:#7be05f}#fb.bad{color:#ff8aa0}
+.of{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px))}.of .btn{margin:0}
+.end{text-align:center;padding-top:60px}.end .big{font-size:64px}
+/* --- Ajustes de app móvil --- */
+html{-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior:none}
+body{min-height:100dvh;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-font-smoothing:antialiased}
+button,.course,.item,.sec-h{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+pre,input,.ob p{-webkit-user-select:text;user-select:text}
+button:focus-visible,.course:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sec-h{min-height:56px}
+.btn{min-height:48px;border-radius:10px;transition:transform .08s}
+.ghost{min-height:44px;border-radius:10px}
+.btn:active,.ghost:active,.op:active,.course:active,.nav button:active{transform:scale(.97)}
+.nav button{min-width:56px;min-height:48px;justify-content:center}
+.oh button{width:44px;height:44px;border-radius:50%}
+.op{min-height:52px;transition:transform .08s}
+.ov{height:100dvh;bottom:auto}
+.ob{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.course{min-height:72px}
+.course span:last-child{flex:none}
+.toast{bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:90%;text-align:center}
+@media (min-width:600px){body{background:#0e0e10}.app{background:var(--bg);min-height:100dvh}.nav{background:none;border:0;pointer-events:none}.nav-in{pointer-events:auto;background:var(--nav);border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* --- Editor de código --- */
+.cv{position:fixed;inset:0;max-width:480px;margin:0 auto;height:100dvh;background:var(--bg);display:none;flex-direction:column;z-index:60;padding-top:env(safe-area-inset-top,0px)}
+.cv.on{display:flex}
+.cv .oh .tt{flex:1;font-weight:700;font-size:17px}
+.run{background:var(--green);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:700;font-size:14px;letter-spacing:.5px;cursor:pointer}
+.run:disabled{opacity:.6}
+.cv .oh .run{width:auto;height:44px;border-radius:10px;color:#fff;font-size:14px}
+.ex{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.ex button{flex:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:8px 14px;font:inherit;font-size:13px;min-height:36px;cursor:pointer}
+#code{flex:1;min-height:120px;margin:0 16px;background:#0f1116;color:#d6e4ff;border:2px solid var(--line);border-radius:10px;padding:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:none;tab-size:4;white-space:pre;overflow:auto;-webkit-user-select:text;user-select:text}
+#code:focus{border-color:var(--blue);outline:0}
+.keys{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.keys button{flex:none;min-width:42px;min-height:42px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;font:600 16px ui-monospace,Menlo,monospace;cursor:pointer}
+.keys button:active{background:var(--line)}
+#out{height:30%;min-height:90px;margin:0 16px calc(12px + env(safe-area-inset-bottom,0px));background:#0b0c10;border-radius:10px;padding:10px 12px;font:14px/1.45 ui-monospace,Menlo,monospace;color:#cfd3dc;overflow:auto;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+#out.err{color:#ff8aa0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span>Módulo · <b>Datos</b></span><span>⚡ XP total: <b id="xp">0</b></span></div>
+  <div id="list"></div>
+  <div class="skip"><div style="font-size:30px;color:var(--lock)">⏩</div><p>¿Demasiado fácil?</p><button class="ghost" id="skipBtn">SALTAR AQUÍ</button></div>
+  <div id="locked"></div>
+  <div class="cert">
+    <svg class="img" viewBox="0 0 200 110"><rect width="200" height="110" fill="#6b6b6b" rx="2"/><rect x="18" y="16" width="100" height="6" fill="#2b2b30"/><rect x="18" y="52" width="55" height="6" fill="#2b2b30"/><rect x="18" y="68" width="55" height="6" fill="#2b2b30"/><circle cx="150" cy="70" r="24" fill="#0b0d22"/><circle cx="150" cy="70" r="11" fill="none" stroke="#e8ebf5" stroke-width="3"/></svg>
+    <h3>Tu certificado está cerca</h3>
+    <p>¡Lo estás haciendo muy bien! ¡Sigue aprendiendo para desbloquear tu certificado!</p>
+  </div>
+  <div class="more">⏩ Más cursos para explorar</div>
+  <div class="course" role="button" tabindex="0" data-t="Desarrollador Python"><div class="ci" style="background:#2f6fd6">🐍</div><div><b>Desarrollador Python</b><span>Inicie su camino en desarrollo de software, ciencia de datos o aprendizaje automático con Python</span></div><span style="margin-left:auto;font-size:20px;color:var(--text)">→</span></div>
+  <div class="course" role="button" tabindex="0" data-t="Desarrollo web"><div class="ci" style="background:#f08a2b">🌐</div><div><b>Desarrollo web</b><span>Domine los lenguajes que dan vida a la web</span></div><span style="margin-left:auto;font-size:20px;color:var(--text)">→</span></div>
+</div>
+
+<nav class="nav"><div class="nav-in" id="nav">
+  <button class="on" data-t="Aprende"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v3.5c0 1.7 3.1 3.3 7 3.3s7-1.6 7-3.3v-3.5l-7 3.8-7-3.8z"/></svg>Aprende</button>
+  <button data-t="Comunidad"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M12 13c-3 0-6 1.5-6 4v2h12v-2c0-2.5-3-4-6-4zM5 13c-2 0-4 1-4 3v2h3v-2c0-1.2.6-2.2 1.6-3H5zm14 0h-.6c1 .8 1.6 1.8 1.6 3v2h3v-2c0-2-2-3-4-3z"/></svg>Comunidad</button>
+  <button data-t="Clasificación"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h4v3c0 2.2-1.8 4-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 7.3 12H7c-2.2 0-4-1.8-4-4V5h4V3zm0 4H5v1c0 1.1.9 2 2 2V7zm10 0v3c1.1 0 2-.9 2-2V7h-2z"/></svg>Clasificación</button>
+  <button data-t="Crear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v13H9l-5 4V4z"/><path d="m10 9-2 2 2 2m4-4 2 2-2 2"/></svg>Crear</button>
+  <button data-t="Perfil"><div class="av">HS</div>Perfil</button>
+</div></nav>
+<div class="ov" id="ov"></div>
+<div class="cv" id="cv">
+  <div class="oh"><button id="cvx" aria-label="Cerrar">✕</button><span class="tt">Crear · Python</span><button class="run" id="run">▶ EJECUTAR</button></div>
+  <div class="ex" id="ex"></div>
+  <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Editor de código"></textarea>
+  <div class="keys" id="keys"></div>
+  <div id="out" aria-live="polite">La salida aparecerá aquí.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ICON={
+ leccion:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f8fd6" stroke-width="2"><path d="M5 3h10l4 4v14H5z"/><path d="M8 11h8M8 15h8"/><path d="M15 3v5h4" fill="#1f8fd6"/></svg>',
+ practica:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a56c4" stroke-width="2"><path d="m4 20 1-4L16 5l3 3L8 19l-4 1zM3 8h8M3 12h4"/></svg>',
+ ia:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a56c4" stroke-width="2.4"><path d="M8 8a4 4 0 1 1 5 3.8c-1 .4-1 1.2-1 2.2"/><circle cx="12" cy="19" r=".8" fill="#7a56c4"/></svg>',
+ prueba:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c3265a" stroke-width="2"><circle cx="11" cy="12" r="8"/><circle cx="11" cy="12" r="4"/><path d="m11 12 10-8"/></svg>'
+};
+const LOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zm-8-2a3 3 0 0 1 6 0v2H9V7z"/></svg>';
+const LOCKBIG='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zm-8-2a3 3 0 0 1 6 0v2H9V7z"/></svg>';
+const CHEV='<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
+
+const items=[
+ ['Lección','Debugging',10,'leccion'],['Práctica','Práctica generada por IA',20,'ia'],['Práctica','Y el ganador es...',5,'practica'],
+ ['Lección','Estándares y Mejores Prácticas',10,'leccion'],['Práctica','Rastreador de Vuelos',5,'practica'],['Práctica','Copo de nieve',5,'practica'],
+ ['Lección','Aplicando las mejores prácticas',10,'leccion'],['Práctica','Práctica generada por IA',20,'ia'],['Práctica','¡Es día de pago!',5,'practica'],
+ ['Lección','Entradas y Salidas',10,'leccion'],['Práctica','Chatbot v1.0',5,'practica'],['Práctica','Aplicación de Mensajes',5,'practica'],
+ ['Lección','Tipos de datos',10,'leccion'],['Práctica','Chatbot v1.1',5,'practica'],['Prueba','Módulo 10 Prueba',5,'prueba']
+].map(([k,n,x,i])=>({k,n,x,i,done:false}));
+
+const lockedSecs=['Trabajando con Datos','Control de flujo','Trabajando con Listas','Funciones','Empezando','Profundizando','Uso de atributos','Dominando HTML','Primeros Pasos','Profundizando','Técnicas de Consulta','Análisis de datos'];
+let xp=0, open={done:false,deep:true};
+const KEY='aprende-datos-v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({xp,open,done:items.map(i=>i.done)}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;xp=+d.xp||0;Object.assign(open,d.open||{});(d.done||[]).forEach((v,i)=>{if(items[i])items[i].done=!!v})}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+load();
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1600)}
+
+function render(){
+  const cur=items.findIndex(i=>!i.done);
+  const body=items.map((it,idx)=>{
+    const st=it.done?'done':idx===cur?'active':'locked';
+    return `<div class="item ${st}"><div class="ic">${ICON[it.i]}</div><div class="body"><div class="k">${it.k}</div><div class="n">${it.n}</div><span class="xp"><b>XP</b> +${it.x}</span></div>${st==='locked'?`<span class="lk">${LOCK}</span>`:''}${st==='active'?`<button class="btn" data-i="${idx}">APRENDER</button>`:''}</div>`;
+  }).join('');
+  document.getElementById('list').innerHTML=
+   `<div class="sec ${open.done?'open':''}" data-s="done"><button class="sec-h"><span class="badge b-done"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span><span class="t">Empezando</span>${CHEV}</button><div class="sec-b"><div class="item done"><div class="ic">${ICON.leccion}</div><div class="body"><div class="k">Lección</div><div class="n">Introducción</div><span class="xp"><b>XP</b> +10</span></div></div></div></div>`+
+   `<div class="sec ${open.deep?'open':''}" data-s="deep"><button class="sec-h"><span class="badge b-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="t">Profundizando</span>${CHEV}</button><div class="sec-b">${body}</div></div>`;
+  document.getElementById('xp').textContent=xp;save();
+}
+document.getElementById('locked').innerHTML=lockedSecs.map(n=>`<div class="sec" data-l="1"><button class="sec-h"><span class="badge b-lock">${LOCKBIG}</span><span class="t">${n}</span>${CHEV}</button><div class="sec-b"><div class="item locked"><div class="body"><div class="k">Bloqueado</div><div class="n">Completa las secciones anteriores</div></div></div></div></div>`).join('');
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn');
+  if(b){start(+b.dataset.i);return}
+  const h=e.target.closest('.sec-h');
+  if(h){const s=h.parentElement;if(s.dataset.s){open[s.dataset.s]=!open[s.dataset.s];render()}else s.classList.toggle('open');return}
+  const c=e.target.closest('.course');if(c){toast('Curso: '+c.dataset.t);return}
+  const n=e.target.closest('.nav button');
+  if(n&&n.dataset.t==='Crear'){openCode();return}
+  if(n&&!n.classList.contains('on')){toast(n.dataset.t+' · próximamente')}
+});
+document.getElementById('skipBtn').onclick=()=>{items.forEach(i=>{if(!i.done){i.done=true;xp+=i.x}});buzz(30);toast('Módulo completado');render()};
+const C=[
+['i|¿Qué es un bug?|Un bug es un fallo en el código. Depurar (debugging) es encontrarlo y corregirlo. Python te avisa con mensajes de error.|print("Hola"',
+'q|¿Qué error da print("Hola" sin cerrar el paréntesis?|NameError;SyntaxError;TypeError|1|Falta el paréntesis: es un error de sintaxis.',
+'q|print(nombre) sin haber creado la variable nombre da...|NameError;SyntaxError;ZeroDivisionError|0|La variable no existe, por eso es un NameError.',
+'f|Corrige el error de la función|pritn("Hola")  # el nombre está mal escrito|print|La función para mostrar texto se llama print.'],
+['q|¿Cuál de estos es un error de tipos?|"5" + 3;print(5);x = 3|0|Sumar texto y número da TypeError.',
+'q|¿Qué hace el símbolo # en Python?|Suma;Inicia un comentario;Crea una lista|1|Todo lo que sigue a # se ignora.',
+'f|Rellena el hueco para mostrar un 7|___(7)|print|Usa la función que muestra datos.'],
+['f|Escribe la función que devuelve el número mayor|___(4, 8, 2)|max|Es la palabra inglesa para máximo.',
+'q|¿Qué devuelve min(4, 8, 2)?|2;4;8|0|min devuelve el menor.',
+'q|Si max(3, 9) es el ganador, ¿cuál es?|3;9;12|1|El mayor de los dos es 9.'],
+['i|Estándares de estilo|Python usa nombres en minúsculas con guion bajo (snake_case), 4 espacios de sangría y comentarios con #.|mi_edad = 20  # edad del usuario',
+'q|¿Qué nombre sigue el estilo recomendado?|MiEdad;mi_edad;mi-edad|1|snake_case: minúsculas separadas por _.',
+'f|¿Con qué símbolo empieza un comentario?|___ esto es un comentario|#|Es la almohadilla.'],
+['f|Un vuelo más sale cada hora. Suma 2 vuelos|vuelos = 3\nvuelos = vuelos + ___\nprint(vuelos)  # 5|2|3 + 2 = 5.',
+'q|¿De qué tipo es "Madrid"?|int;str;bool|1|El texto entre comillas es str.',
+'f|Suma 1 al contador con el operador abreviado|vuelos = 5\nvuelos ___ 1|+=|+= suma y guarda.'],
+['f|Repite el asterisco 5 veces|print("*" ___ 5)|*|Multiplicar un texto lo repite.',
+'q|¿Qué muestra print("ab" * 2)?|abab;ab2;4|0|Se repite el texto dos veces.',
+'q|¿Qué muestra print("*" * 3)?|***;*3;3|0|Tres asteriscos seguidos.'],
+['i|Mejores prácticas|Usa nombres descriptivos (precio_total, no x) y escribe las constantes en MAYÚSCULAS.|PI = 3.14\nprecio_total = 20',
+'q|¿Qué nombre describe mejor un precio con IVA?|x;precio_con_iva;a1|1|Un buen nombre explica su contenido.',
+'f|Escribe una constante para el IVA|___ = 0.21|IVA|Las constantes van en mayúsculas.'],
+['q|¿Cuál es un nombre de variable válido?|2dias;dias_2;mi dia|1|No puede empezar por número ni tener espacios.',
+'q|¿Qué imprime print(type(2.5))?|<class \'int\'>;<class \'float\'>;<class \'str\'>|1|2.5 es un número decimal: float.',
+'f|Convierte el texto "8" en entero|numero = ___("8")|int|int() convierte a entero.'],
+['f|Calcula el total del mes|sueldo = 1200\nextra = 300\ntotal = sueldo ___ extra|+|Suma los dos importes.',
+'q|¿Cuánto es 10 / 4?|2;2.5;3|1|La división normal da decimales.',
+'q|¿Cuánto es 10 // 4?|2;2.5;3|0|// es división entera.'],
+['i|Entradas y salidas|input() pide un dato al usuario y siempre lo devuelve como texto. print() muestra información en pantalla.|nombre = input("¿Cómo te llamas? ")\nprint(nombre)',
+'f|Pide el nombre al usuario|nombre = ___("¿Nombre? ")|input|La función de entrada.',
+'q|¿Qué tipo de dato devuelve input()?|int;str;float|1|Siempre es texto.'],
+['f|Saluda al usuario uniendo textos|nombre = "Ana"\nprint("Hola, " ___ nombre)|+|Con + se concatenan textos.',
+'q|¿Qué muestra print("Hola, " + "Ana")?|Hola, Ana;Hola Ana;Error|0|Une los dos textos.',
+'f|Pide la edad como número|edad = ___(input("Edad: "))|int|Convierte el texto a entero.'],
+['i|Mensajes con f-strings|Una f-string inserta variables dentro del texto usando llaves {}. Se escribe una f antes de las comillas.|nombre = "Ana"\nprint(f"Hola {nombre}")',
+'f|Completa la f-string|print(___"Hola {nombre}")|f|Va justo antes de las comillas.',
+'q|¿Qué muestra f"{2 + 3} puntos"?|5 puntos;2 + 3 puntos;Error|0|Python calcula lo que hay entre llaves.'],
+['i|Tipos de datos|Los datos básicos son int (enteros), float (decimales), str (texto) y bool (True o False). Con type() ves el tipo.|print(type(3))  # int\nprint(type(True))  # bool',
+'q|¿De qué tipo es 3.14?|int;float;str|1|Tiene parte decimal.',
+'q|¿Cuál es un valor bool?|"True";True;1.0|1|True sin comillas es booleano.'],
+['f|Suma uno a la edad ya convertida|edad = ___(input("Edad: "))\nprint(edad + 1)|int|Sin int() no se podría sumar.',
+'q|¿Qué ocurre con "5" + 1?|6;TypeError;51|1|No se mezcla texto con número.',
+'f|Muestra el tipo de edad|print(___(edad))|type|Función que devuelve el tipo.'],
+['q|¿Qué es depurar?|Borrar código;Encontrar y corregir errores;Ejecutar más rápido|1|Es la búsqueda de bugs.',
+'q|¿Qué devuelve input()?|Un número;Un texto;Un bool|1|Siempre str.',
+'q|¿Cuánto es 7 // 2?|3;3.5;4|0|División entera.',
+'f|Escribe la f-string|nombre = "Leo"\nprint(___"Hola {nombre}")|f|f antes de las comillas.']
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let cur=null;
+function start(i){cur={i,n:0,ok:0,tot:0,ch:null,st:'ask',steps:C[i].map(s=>{const p=s.split('|');return p[0]==='i'?{t:'i',h:p[1],x:p[2],c:p[3]}:p[0]==='q'?{t:'q',h:p[1],o:p[2].split(';'),a:+p[3],e:p[4]}:{t:'f',h:p[1],c:p[2],a:p[3],e:p[4]}})};if(cur.steps[0].t!=='i')cur.steps.unshift({t:'i',h:items[i].n,x:'Responde a los ejercicios para ganar +'+items[i].x+' XP. Si fallas, podrás reintentarlo.'});show();try{history.pushState({lesson:1},'')}catch(e){}}
+function closeLesson(){document.getElementById('ov').classList.remove('on');render()}
+window.addEventListener('popstate',()=>{if(document.getElementById('ov').classList.contains('on'))closeLesson();document.getElementById('cv').classList.remove('on')});
+function show(){const o=document.getElementById('ov'),s=cur.steps[cur.n];if(!s){const it=items[cur.i];it.done=true;xp+=it.x;o.innerHTML='<div class="ob end"><div class="big">🎉</div><h2>¡Completado!</h2><p>+'+it.x+' XP</p><p>Aciertos a la primera: '+cur.ok+' de '+cur.tot+'</p></div><div class="of"><button class="btn" id="go">CONTINUAR</button></div>';cur.fin=1;buzz([30,40,60]);save();return}
+let h='<div class="oh"><button id="cl">✕</button><div class="pb"><i style="width:'+cur.n/cur.steps.length*100+'%"></i></div></div><div class="ob"><h2>'+esc(s.h)+'</h2>';
+if(s.t==='i')h+='<p>'+esc(s.x)+'</p>'+(s.c?'<pre>'+esc(s.c)+'</pre>':'');
+if(s.t==='q')h+=s.o.map((x,k)=>'<button class="op" data-k="'+k+'">'+esc(x)+'</button>').join('');
+if(s.t==='f')h+='<pre>'+esc(s.c)+'</pre><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí">';
+h+='<div id="fb"></div></div><div class="of"><button class="btn" id="go">'+(s.t==='i'?'CONTINUAR':'COMPROBAR')+'</button>'+(s.t!=='i'?'<button class="ghost" id="nextStep" style="display:block;width:100%;margin-top:10px">SIGUIENTE</button>':'')+'</div>';
+o.innerHTML=h;o.classList.add('on');const fi=document.getElementById('fi');if(fi){fi.enterKeyHint='done';fi.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();document.getElementById('go').click()}});fi.addEventListener('focus',()=>setTimeout(()=>fi.scrollIntoView({block:'center',behavior:'smooth'}),250))}cur.ch=null;cur.st=s.t==='i'?'done':'ask';cur.tries=0}
+document.getElementById('ov').addEventListener('click',e=>{
+if(e.target.id==='cl'){history.state&&history.state.lesson?history.back():closeLesson();return}
+const op=e.target.closest('.op');if(op&&cur.st==='ask'){document.querySelectorAll('.op').forEach(x=>x.classList.remove('sel','bad','ok'));op.classList.add('sel');cur.ch=+op.dataset.k;return}
+if(e.target.id==='nextStep'){cur.n++;show();return}
+if(e.target.id!=='go')return;
+if(cur.fin){history.state&&history.state.lesson?history.back():closeLesson();return}
+const s=cur.steps[cur.n],go=e.target,fb=document.getElementById('fb');
+if(cur.st==='done'){cur.n++;show();return}
+let ok;if(s.t==='q'){if(cur.ch===null)return;ok=cur.ch===s.a}else{const v=document.getElementById('fi').value.trim().toLowerCase();if(!v)return;ok=v===s.a.toLowerCase()}
+if(cur.tries===0){cur.tot++;if(ok)cur.ok++}cur.tries++;
+buzz(ok?15:[40,40,40]);
+if(ok){fb.className='ok';fb.textContent='¡Correcto! '+s.e;if(s.t==='q')document.querySelectorAll('.op')[s.a].classList.add('ok');cur.st='done';go.textContent='CONTINUAR'}
+else if(s.t==='q'){fb.className='bad';fb.textContent='No es esa. Prueba otra vez.';document.querySelectorAll('.op')[cur.ch].classList.add('bad');cur.st='ask';go.textContent='COMPROBAR'}
+else{fb.className='bad';fb.textContent='Casi. Pista: '+s.e}
+});
+/* ---- Editor de código (Python real con Pyodide) ---- */
+const EX={
+ 'Hola':'nombre = "Ana"\nprint(f"Hola, {nombre}")\n',
+ 'Tipos':'for v in [3, 2.5, "texto", True]:\n    print(v, type(v).__name__)\n',
+ 'Entrada':'nombre = input("¿Cómo te llamas? ")\nedad = int(input("¿Edad? "))\nprint(f"{nombre} tendrá {edad + 1} el año que viene")\n',
+ 'Error':'print("Hola"\n'
+};
+const KEYS=['Tab','(',')',':','"','=','+','-','*','/','#','[',']','{','}','_','.',','];
+const CK='aprende-codigo-v1';
+const $=id=>document.getElementById(id);
+let py=null,pyLoading=null;
+(function(){
+  $('ex').innerHTML=Object.keys(EX).map(k=>'<button data-e="'+k+'">'+k+'</button>').join('');
+  $('keys').innerHTML=KEYS.map(k=>'<button data-k="'+k+'" aria-label="'+k+'">'+(k==='Tab'?'⇥':k)+'</button>').join('');
+  let saved='';try{saved=localStorage.getItem(CK)||''}catch(e){}
+  $('code').value=saved||EX['Hola'];
+  $('code').addEventListener('input',()=>{try{localStorage.setItem(CK,$('code').value)}catch(e){}});
+  $('code').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ins('    ')}});
+  $('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('code').value=EX[b.dataset.e];$('code').dispatchEvent(new Event('input'));buzz(10)}});
+  $('keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const k=b.dataset.k;
+    const pair={'(':'()','[':'[]','{':'{}','"':'""'};
+    if(k==='Tab')ins('    ');else if(pair[k])ins(pair[k],1);else ins(k);buzz(8)});
+  $('run').onclick=runCode;
+  $('cvx').onclick=()=>{history.state&&history.state.code?history.back():$('cv').classList.remove('on')};
+})();
+function ins(t,back){const a=$('code'),s=a.selectionStart,e=a.selectionEnd;a.focus();a.setRangeText(t,s,e,'end');if(back)a.selectionStart=a.selectionEnd=a.selectionStart-1;a.dispatchEvent(new Event('input'))}
+function openCode(){$('cv').classList.add('on');try{history.pushState({code:1},'')}catch(e){}}
+function loadPy(){
+  if(py)return Promise.resolve(py);
+  if(pyLoading)return pyLoading;
+  pyLoading=new Promise((ok,ko)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+    s.onload=()=>loadPyodide().then(p=>{py=p;ok(p)},ko);
+    s.onerror=()=>ko(new Error('No se pudo descargar Python. Revisa tu conexión.'));
+    document.head.appendChild(s);
+  }).catch(e=>{pyLoading=null;throw e});
+  return pyLoading;
+}
+async function runCode(){
+  const out=$('out'),btn=$('run');
+  btn.disabled=true;out.className='';
+  const first=!py;
+  out.textContent=first?'Preparando Python (solo la primera vez)…':'Ejecutando…';
+  let txt='';
+  try{
+    const p=await loadPy();
+    p.setStdout({batched:s=>{txt+=s+'\n'}});
+    p.setStderr({batched:s=>{txt+=s+'\n'}});
+    p.setStdin({stdin:()=>{const r=prompt('Entrada del programa:');return r===null?'':r}});
+    await p.runPythonAsync($('code').value);
+    out.textContent=txt||'(El programa terminó sin mostrar nada. Usa print() para ver resultados.)';
+    buzz(15);
+  }catch(e){
+    const lines=String(e.message||e).trim().split('\n');
+    out.className='err';
+    out.textContent=(txt?txt+'\n':'')+lines.slice(-3).join('\n');
+    buzz([40,40,40]);
+  }finally{btn.disabled=false}
+}
+
+render();
+</script>
+</body>
+</html>
